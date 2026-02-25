@@ -13,8 +13,11 @@
         @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .quiz-blurred { filter: blur(25px); pointer-events: none; user-select: none; transition: filter 0.4s ease; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
+        .nav-pill { transition: all 0.2s ease; }
         .nav-active { background-color: #2563eb !important; color: white !important; border-color: #2563eb !important; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); transform: translateY(-1px); }
         .card-header { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+        /* Added to prevent clipping */
+        .content-card { height: 100%; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; }
     </style>
 </head>
 <body class="text-slate-900">
@@ -38,22 +41,22 @@
             </button>
         </div>
         
-        <!-- Full Term Navigation Pills -->
+        <!-- Navigation Pills -->
         <div class="flex overflow-x-auto px-4 pb-3 gap-2 no-scrollbar bg-slate-900/50 backdrop-blur-md border-t border-slate-800 pt-2">
-            <button onclick="showTopic('dermatitis')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Atopic Dermatitis</button>
-            <button onclick="showTopic('age')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Acute Gastroenteritis</button>
-            <button onclick="showTopic('constipation')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Functional Constipation</button>
-            <button onclick="showTopic('shortstature')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Short Stature</button>
-            <button onclick="showTopic('biliary')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Biliary Atresia</button>
-            <button onclick="showTopic('dengue')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Dengue Fever</button>
-            <button onclick="showTopic('ptb')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Pulmonary Tuberculosis</button>
-            <button onclick="showTopic('febrile')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Febrile Seizures</button>
-            <button onclick="showTopic('hmd')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Hyaline Membrane Disease</button>
-            <button onclick="showTopic('newborn')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Normal Newborn</button>
+            <button onclick="showTopic('dermatitis')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 hover:bg-slate-700">Atopic Dermatitis</button>
+            <button onclick="showTopic('age')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 hover:bg-slate-700">Acute Gastroenteritis</button>
+            <button onclick="showTopic('constipation')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 hover:bg-slate-700">Functional Constipation</button>
+            <button onclick="showTopic('shortstature')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 hover:bg-slate-700">Short Stature</button>
+            <button onclick="showTopic('biliary')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 hover:bg-slate-700">Biliary Atresia</button>
+            <button onclick="showTopic('dengue')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 hover:bg-slate-700">Dengue Fever</button>
+            <button onclick="showTopic('ptb')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 hover:bg-slate-700">Pulmonary Tuberculosis</button>
+            <button onclick="showTopic('febrile')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 hover:bg-slate-700">Febrile Seizures</button>
+            <button onclick="showTopic('hmd')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 hover:bg-slate-700">Hyaline Membrane Disease</button>
+            <button onclick="showTopic('newborn')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 hover:bg-slate-700">Normal Newborn</button>
         </div>
     </nav>
 
-    <main class="max-w-7xl mx-auto p-4 md:p-6 lg:p-10">
+    <main class="max-w-7xl mx-auto p-4 md:p-6 lg:p-8">
         
         <div id="welcome" class="flex flex-col items-center justify-center py-20 text-center bg-white rounded-[2rem] border border-slate-200 shadow-sm px-6">
             <div class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mb-6">
@@ -63,7 +66,8 @@
             <p class="text-slate-500 mt-4 max-w-xl text-lg leading-relaxed">Select a category above to review for Pedia 251 Orals. <br><strong>Quiz mode</strong> randomly hides a clinical domain for active recall.</p>
         </div>
 
-        <div id="topic-container" class="space-y-8"></div>
+        <!-- This container is populated by JS -->
+        <div id="topic-container"></div>
 
     </main>
 
@@ -349,161 +353,48 @@
                     "<b>Compliance:</b> Reduced lung compliance ('Stiff Lungs') drastically increases the work of breathing."
                 ],
                 mgmt: [
+                    "<b>Oxygen Therapy:</b> Target SpO2 90-95%; early use of CPAP (5-8 cm H2O) is preferred over ventilation.",
                     "<b>Exogenous Surfactant:</b> Beractant or Poractant given via Endotracheal Tube (InSurE or LISA techniques).",
-                    "<b>Respiratory Support:</b> Early Nasal CPAP (5-8 cmH2O) is the standard to stabilize alveoli and avoid intubation.",
-                    "<b>Oxygen Therapy:</b> Target SpO2 90-95%. Avoid hyperoxia which increases risk of ROP and BPD.",
-                    "<b>Thermoregulation:</b> Maintain a Neutral Thermal Environment (Incubator) to minimize metabolic oxygen demand.",
-                    "<b>Supportive:</b> Minimal handling, empirical antibiotics (RDS mimics GBS sepsis), and caffeine for apnea of prematurity."
+                    "<b>Antibiotics:</b> Empiric Ampicillin/Gentamicin until GBS or other neonatal sepsis is ruled out.",
+                    "<b>Thermoregulation:</b> Maintain neutral thermal environment to reduce oxygen and glucose consumption.",
+                    "<b>Minimal Handling:</b> Reduce stress and avoid excessive suctioning to prevent clinical decompensation."
                 ]
             },
             newborn: {
                 title: "Normal Newborn",
                 category: "Neonatology",
                 history: [
-                    "<b>APGAR Scoring:</b> Taken at 1 and 5 minutes (Appearance, Pulse, Grimace, Activity, Respiration).",
-                    "<b>Maternal Screen:</b> Blood Type (Rh), HBsAg, RPR/VDRL, HIV, and GBS status.",
-                    "<b>Vital Ranges:</b> Heart Rate (120-160 bpm), Respiration (40-60 bpm), Temp (36.5-37.5 C).",
-                    "<b>Transitioning:</b> First stool (Meconium) passed within 48h; first voiding within 24h.",
-                    "<b>Feeding:</b> Successful initiation of exclusive breastfeeding within the first hour of life."
+                    "<b>Prenatal Care:</b> Number of checkups, maternal illness (TORCH), and screening labs (Blood type, HBsAg, HIV).",
+                    "<b>Intrapartum:</b> Rupture of membranes > 18h? Fever? Meconium-stained fluid? Fetal heart rate abnormalities?",
+                    "<b>Apgar Scores:</b> Recorded at 1 and 5 mins; assesses Heart Rate, Effort, Tone, Reflex, and Color.",
+                    "<b>Weight/Age:</b> Birth weight vs Gestational age (LGA, AGA, SGA).",
+                    "<b>Feeding:</b> Initiation of breastfeeding within the first hour (Unang Yakap)."
                 ],
                 pe: [
-                    "<b>Skin:</b> Note Vernix Caseosa, Lanugo, Milia, Mongolian spots, or Erythema Toxicum Neonatorum.",
-                    "<b>Head:</b> Caput Succedaneum (edema, crosses sutures) vs. Cephalohematoma (blood, limited by sutures).",
-                    "<b>Reflexes:</b> Moro (startle), Sucking, Rooting, Palmar grasp, and Babinski (upward is normal).",
-                    "<b>Cord:</b> Check for 3 vessels (2 arteries, 1 vein). Inspect for omphalitis or hernia.",
-                    "<b>Hips:</b> Barlow and Ortolani maneuvers to rule out Developmental Dysplasia of the Hip (DDH)."
+                    "<b>Skin:</b> Check for Vernix, Lanugo, Mongolian spots, Erythema toxicum, or Jaundice in the first 24h (always pathologic).",
+                    "<b>Head:</b> Caput succedaneum (crosses sutures) vs Cephalohematoma (limited by sutures). Check fontanels.",
+                    "<b>Cardiac/Resp:</b> RR 40-60 bpm; HR 120-160 bpm. Screen for murmurs (though often transient).",
+                    "<b>Hips/Back:</b> Barlow and Ortolani maneuvers to check for Dysplasia (DDH); check sacral dimple/tuft.",
+                    "<b>Reflexes:</b> Rooting, Sucking, Moro, Palmar/Plantar Grasp, and Babinski (normal in infants)."
                 ],
                 patho: [
-                    "<b>Fetal Shunts:</b> Functional closure of the Ductus Arteriosus, Foramen Ovale, and Ductus Venosus.",
-                    "<b>Lung Fluid:</b> Clearance of alveolar fluid via the 'vaginal squeeze' and hormonal activation of ENaC pumps.",
-                    "<b>Immunity:</b> Passively acquired IgG from mother; however, gut is sterile (lack of Vitamin K production).",
-                    "<b>Jaundice:</b> Physiologic jaundice (Day 3-5) due to high RBC turnover and immature liver enzymes.",
-                    "<b>Thermostasis:</b> Reliance on 'Brown Fat' metabolism (non-shivering thermogenesis) to maintain heat."
+                    "<b>Fetal Circulation:</b> Transition from high-resistance lungs to low-resistance (closure of DA and FO).",
+                    "<b>Thermoregulation:</b> Inability to shiver; rely on Non-shivering Thermogenesis via brown fat metabolism.",
+                    "<b>Hepatic:</b> Immature glucuronyl transferase activity leads to physiologic jaundice (after 24h).",
+                    "<b>GI/GU:</b> Meconium should pass within 24-48h; first void should occur within 24h.",
+                    "<b>Immunology:</b> Passive immunity (IgG) from mother provides initial protection; limited IgM/IgA production."
                 ],
                 mgmt: [
-                    "<b>EENC (Unang Yakap):</b> Immediate drying, skin-to-skin contact, delayed cord clamping (1-3 mins).",
-                    "<b>Routine Meds:</b> Vitamin K (1 mg IM), Erythromycin eye ointment, and Hepatitis B vaccine.",
-                    "<b>Screening:</b> Newborn Metabolic Screening (> 24h), Hearing Screen, and CCHD (Pulse Oximetry).",
-                    "<b>Cord Care:</b> Keep dry and clean (Dry Cord Care). Avoid binders (Bigkis) or irritating substances.",
-                    "<b>Discharge Prep:</b> Counsel on 'Back to Sleep' (SIDS prevention), umbilical care, and signs of neonatal illness."
+                    "<b>EENC (Unang Yakap):</b> Immediate drying, skin-to-skin contact, delayed cord clamping, and early breastfeeding.",
+                    "<b>Prophylaxis:</b> Vitamin K (1mg IM), Erythromycin eye ointment, and Hepatitis B + BCG vaccines.",
+                    "<b>Newborn Screening:</b> Done after 24h of life to detect metabolic disorders (G6PD, PKU, CH, CAH, etc.).",
+                    "<b>Cord Care:</b> Keep dry and clean; no alcohol needed. Avoid tight diapers over the stump.",
+                    "<b>Education:</b> Safe sleep (Back to sleep), jaundice monitoring, and signs of respiratory distress."
                 ]
             }
         };
 
-        function renderTopics() {
-            const container = document.getElementById('topic-container');
-            container.innerHTML = '';
-            for (let key in topics) {
-                const t = topics[key];
-                const html = `
-                    <div id="${key}" class="topic-content group">
-                        <div class="bg-white rounded-[2rem] border border-slate-200 overflow-hidden shadow-sm transition-all hover:shadow-md">
-                            <!-- Topic Header -->
-                            <div class="bg-slate-50 px-8 py-6 border-b border-slate-200">
-                                <span class="text-blue-600 font-bold text-[10px] uppercase tracking-[0.2em] mb-1 block">${t.category}</span>
-                                <h2 class="text-3xl font-black text-slate-800 tracking-tight">${t.title}</h2>
-                            </div>
-
-                            <!-- Dashboard Grid -->
-                            <div class="p-8 grid md:grid-cols-2 gap-8">
-                                
-                                <!-- History Card -->
-                                <div class="relative">
-                                    <div class="card-header text-blue-600">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                        History & Symptoms
-                                    </div>
-                                    <div class="bg-blue-50/50 rounded-2xl p-5 border border-blue-100 quiz-section h-full" data-type="history">
-                                        <ul class="space-y-3">
-                                            ${t.history.map(item => `
-                                                <li class="text-sm text-slate-700 leading-relaxed flex gap-3">
-                                                    <span class="text-blue-400 font-bold">•</span>
-                                                    <span>${item}</span>
-                                                </li>
-                                            `).join('')}
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <!-- PE Card -->
-                                <div class="relative">
-                                    <div class="card-header text-emerald-600">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                                        Physical Examination
-                                    </div>
-                                    <div class="bg-emerald-50/50 rounded-2xl p-5 border border-emerald-100 quiz-section h-full" data-type="pe">
-                                        <ul class="space-y-3">
-                                            ${t.pe.map(item => `
-                                                <li class="text-sm text-slate-700 leading-relaxed flex gap-3">
-                                                    <span class="text-emerald-400 font-bold">•</span>
-                                                    <span>${item}</span>
-                                                </li>
-                                            `).join('')}
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <!-- Patho Card -->
-                                <div class="relative">
-                                    <div class="card-header text-purple-600">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.628.285a2 2 0 01-1.963 0l-.628-.285a6 6 0 00-3.86-.517l-2.387.477a2 2 0 00-1.022.547l-.372.372a2 2 0 00-.547 1.022l-.477 2.387a6 6 0 00.517 3.86l.285.628a2 2 0 001.963 0l.285-.628a6 6 0 00.517-3.86l-.477-2.387a2 2 0 00-.547-1.022l-.372-.372z"></path></svg>
-                                        Pathophysiology
-                                    </div>
-                                    <div class="bg-purple-50/50 rounded-2xl p-5 border border-purple-100 quiz-section h-full" data-type="patho">
-                                        <ul class="space-y-3">
-                                            ${t.patho.map(item => `
-                                                <li class="text-sm text-slate-700 leading-relaxed flex gap-3">
-                                                    <span class="text-purple-400 font-bold">•</span>
-                                                    <span>${item}</span>
-                                                </li>
-                                            `).join('')}
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                <!-- Management Card -->
-                                <div class="relative">
-                                    <div class="card-header text-amber-600">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
-                                        Management & Meds
-                                    </div>
-                                    <div class="bg-amber-50/50 rounded-2xl p-5 border border-amber-100 quiz-section h-full" data-type="mgmt">
-                                        <ul class="space-y-3">
-                                            ${t.mgmt.map(item => `
-                                                <li class="text-sm text-slate-700 leading-relaxed flex gap-3">
-                                                    <span class="text-amber-400 font-bold">•</span>
-                                                    <span>${item}</span>
-                                                </li>
-                                            `).join('')}
-                                        </ul>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>`;
-                container.innerHTML += html;
-            }
-        }
-
         let quizMode = false;
-
-        function showTopic(id) {
-            document.getElementById('welcome').style.display = 'none';
-            document.querySelectorAll('.topic-content').forEach(c => c.classList.remove('active'));
-            const activeTopic = document.getElementById(id);
-            activeTopic.classList.add('active');
-
-            // Apply specific pill active state
-            document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('nav-active'));
-            event.currentTarget.classList.add('nav-active');
-
-            if (quizMode) {
-                applyRandomBlur(activeTopic);
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
 
         function toggleQuizMode() {
             quizMode = !quizMode;
@@ -511,35 +402,99 @@
             const icon = document.getElementById('quizIcon');
             
             if (quizMode) {
-                btn.innerHTML = "🧠 QUIZ: ON";
-                btn.classList.replace('bg-blue-600', 'bg-rose-600');
-                btn.classList.replace('hover:bg-blue-500', 'hover:bg-rose-500');
+                btn.classList.replace('bg-blue-600', 'bg-amber-500');
+                btn.innerHTML = '<span>🧠</span> QUIZ: ON';
+                // Trigger a refresh of current view if a topic is selected
+                const activePill = document.querySelector('.nav-active');
+                if (activePill) activePill.click();
             } else {
-                btn.innerHTML = "🧠 QUIZ: OFF";
-                btn.classList.replace('bg-rose-600', 'bg-blue-600');
-                btn.classList.replace('hover:bg-rose-500', 'hover:bg-blue-500');
-            }
-
-            const active = document.querySelector('.topic-content.active');
-            if (active) {
-                if (quizMode) applyRandomBlur(active);
-                else removeBlurs(active);
+                btn.classList.replace('bg-amber-500', 'bg-blue-600');
+                btn.innerHTML = '<span>🧠</span> QUIZ: OFF';
+                const activePill = document.querySelector('.nav-active');
+                if (activePill) activePill.click();
             }
         }
 
-        function applyRandomBlur(topicEl) {
-            removeBlurs(topicEl);
-            const sections = topicEl.querySelectorAll('.quiz-section');
-            const randomIndex = Math.floor(Math.random() * sections.length);
-            sections[randomIndex].classList.add('quiz-blurred');
-        }
+        function showTopic(id) {
+            const data = topics[id];
+            const container = document.getElementById('topic-container');
+            const welcome = document.getElementById('welcome');
+            
+            welcome.style.display = 'none';
+            
+            // Update Navigation UI
+            document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('nav-active'));
+            event.target.classList.add('nav-active');
 
-        function removeBlurs(topicEl) {
-            topicEl.querySelectorAll('.quiz-section').forEach(s => s.classList.remove('quiz-blurred'));
-        }
+            // Select random domain to blur if quiz mode is on
+            const domains = ['history', 'pe', 'patho', 'mgmt'];
+            const blurredDomain = quizMode ? domains[Math.floor(Math.random() * domains.length)] : null;
 
-        // Initialize
-        renderTopics();
+            const content = `
+                <div class="topic-content active">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                        <div>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-[10px] font-bold uppercase tracking-wider">${data.category}</span>
+                            <h2 class="text-4xl font-black text-slate-900 mt-2 tracking-tight">${data.title}</h2>
+                        </div>
+                        <div class="flex gap-2">
+                             <div class="bg-white px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-500 shadow-sm">
+                                ${quizMode ? '🎲 Random Domain Hidden' : '📖 Review Mode'}
+                             </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-12">
+                        <!-- History Card -->
+                        <div class="content-card bg-white rounded-3xl p-6 shadow-sm group hover:shadow-md transition-shadow">
+                            <div class="card-header text-blue-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                History & Clinical Profile
+                            </div>
+                            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 ${blurredDomain === 'history' ? 'quiz-blurred' : ''}">
+                                ${data.history.map(item => `<li class="flex gap-3"><span class="text-blue-400 mt-1.5">•</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- PE Card -->
+                        <div class="content-card bg-white rounded-3xl p-6 shadow-sm group hover:shadow-md transition-shadow">
+                            <div class="card-header text-emerald-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                                Physical Examination
+                            </div>
+                            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 ${blurredDomain === 'pe' ? 'quiz-blurred' : ''}">
+                                ${data.pe.map(item => `<li class="flex gap-3"><span class="text-emerald-400 mt-1.5">•</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Patho Card -->
+                        <div class="content-card bg-white rounded-3xl p-6 shadow-sm group hover:shadow-md transition-shadow">
+                            <div class="card-header text-purple-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                                Pathophysiology
+                            </div>
+                            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 ${blurredDomain === 'patho' ? 'quiz-blurred' : ''}">
+                                ${data.patho.map(item => `<li class="flex gap-3"><span class="text-purple-400 mt-1.5">•</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <!-- Management Card -->
+                        <div class="content-card bg-white rounded-3xl p-6 shadow-sm group hover:shadow-md transition-shadow">
+                            <div class="card-header text-amber-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                                Management & Pearls
+                            </div>
+                            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 ${blurredDomain === 'mgmt' ? 'quiz-blurred' : ''}">
+                                ${data.mgmt.map(item => `<li class="flex gap-3"><span class="text-amber-400 mt-1.5">•</span><span>${item}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = content;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     </script>
 </body>
 </html>
