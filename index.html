@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedia 251 Orals Reviewer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .topic-content { display: none; }
+        .topic-content.active { display: block; animation: slideUp 0.4s cubic-bezier(0, 0, 0.2, 1); }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .quiz-blurred { filter: blur(25px); pointer-events: none; user-select: none; transition: filter 0.4s ease; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .nav-active { background-color: #2563eb !important; color: white !important; border-color: #2563eb !important; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); transform: translateY(-1px); }
+        .card-header { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Top Navigation -->
+    <nav class="sticky top-0 z-50 bg-slate-900 text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="bg-blue-600 p-1.5 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-7h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    </span>
+                    <div>
+                        <h1 class="font-extrabold text-lg tracking-tight leading-none uppercase">Pedia 251 Oral Reviewer</h1>
+                        <span class="text-[10px] text-slate-400 font-medium">For Block 3B</span>
+                    </div>
+                </div>
+            </div>
+            <button onclick="toggleQuizMode()" id="quizBtn" class="bg-blue-600 hover:bg-blue-500 px-6 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shadow-lg">
+                <span id="quizIcon">🧠</span> QUIZ: OFF
+            </button>
+        </div>
+        
+        <!-- Full Term Navigation Pills -->
+        <div class="flex overflow-x-auto px-4 pb-3 gap-2 no-scrollbar bg-slate-900/50 backdrop-blur-md border-t border-slate-800 pt-2">
+            <button onclick="showTopic('dermatitis')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Atopic Dermatitis</button>
+            <button onclick="showTopic('age')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Acute Gastroenteritis</button>
+            <button onclick="showTopic('constipation')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Functional Constipation</button>
+            <button onclick="showTopic('shortstature')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Short Stature</button>
+            <button onclick="showTopic('biliary')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Biliary Atresia</button>
+            <button onclick="showTopic('dengue')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Dengue Fever</button>
+            <button onclick="showTopic('ptb')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Pulmonary Tuberculosis</button>
+            <button onclick="showTopic('febrile')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Febrile Seizures</button>
+            <button onclick="showTopic('hmd')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Hyaline Membrane Disease</button>
+            <button onclick="showTopic('newborn')" class="nav-pill bg-slate-800 px-4 py-2 rounded-lg text-[10px] uppercase tracking-wider font-bold whitespace-nowrap border border-slate-700 transition-all hover:bg-slate-700">Normal Newborn</button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-6 lg:p-10">
+        
+        <div id="welcome" class="flex flex-col items-center justify-center py-20 text-center bg-white rounded-[2rem] border border-slate-200 shadow-sm px-6">
+            <div class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mb-6">
+                <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            </div>
+            <h2 class="text-4xl font-black text-slate-800 tracking-tight leading-tight">Master Clinical Syllabus</h2>
+            <p class="text-slate-500 mt-4 max-w-xl text-lg leading-relaxed">Select a category above to review for Pedia 251 Orals. <br><strong>Quiz mode</strong> randomly hides a clinical domain for active recall.</p>
+        </div>
+
+        <div id="topic-container" class="space-y-8"></div>
+
+    </main>
+
+    <script>
+        const topics = {
+            dermatitis: {
+                title: "Atopic Dermatitis",
+                category: "Allergy & Immunology",
+                history: [
+                    "<b>Major Criteria:</b> Pruritus (Essential), Typical morphology/distribution, Chronic/Relapsing.",
+                    "<b>Atopic Triad:</b> History of Asthma, Allergic Rhinitis, or Atopic Dermatitis in the patient or family.",
+                    "<b>Environmental Triggers:</b> Contact with wool, sweat, excessive heat, fragrances, harsh detergents, or dust mites.",
+                    "<b>Timing of Onset:</b> Early onset common; 60% present before 1 year, 80-90% before 5 years.",
+                    "<b>Itch-Rash Cycle:</b> Fundamental clinical concept: the patient scratches first, which then induces the eczematous lesions."
+                ],
+                pe: [
+                    "<b>Infancy Distribution:</b> Focus on cheeks, forehead, scalp, and extensor surfaces of limbs. *Diaper area usually spared*.",
+                    "<b>Childhood Distribution:</b> Flexural surfaces (antecubital and popliteal fossae), neck, wrists, and ankles.",
+                    "<b>Atopic Stigmata:</b> Dennie-Morgan infraorbital folds, Hyperlinear palms, Pityriasis alba, and Xerosis.",
+                    "<b>Secondary Infection:</b> Presence of honey-colored crusts (impetiginization), pustules, or painful erosions.",
+                    "<b>Chronic Changes:</b> Lichenification (skin thickening with exaggerated markings) from chronic rubbing."
+                ],
+                patho: [
+                    "<b>Epidermal Barrier:</b> Mutations in the Filaggrin (FLG) gene lead to a defective skin barrier.",
+                    "<b>Water Retention:</b> Increased Transepidermal Water Loss (TEWL) leads to chronic dryness (Xerosis).",
+                    "<b>Immune Cascade:</b> Dominance of Th2 cytokines (IL-4, IL-5, IL-13) stimulating IgE production.",
+                    "<b>Atopic March:</b> Progresses from Dermatitis to Food Allergy, then Asthma, and finally Allergic Rhinitis.",
+                    "<b>Microbial Shift:</b> Reduced antimicrobial peptides allow S. aureus colonization, which releases toxins that worsen inflammation."
+                ],
+                mgmt: [
+                    "<b>Daily Maintenance:</b> Lukewarm 'Soak and Seal' method: 10m bath followed immediately by thick emollient application.",
+                    "<b>Topical Steroids (Flares):</b> Low potency (Hydrocortisone 1-2.5%) for face/folds; Mid potency (Mometasone) for trunk/limbs.",
+                    "<b>Alternative Therapy:</b> Calcineurin inhibitors (Tacrolimus/Pimecrolimus) for steroid-sparing maintenance in kids > 2yo.",
+                    "<b>Infection Control:</b> Mupirocin ointment for localized crusting; oral Cephalexin for extensive secondary infection.",
+                    "<b>Antihistamines:</b> Primarily for sedation/sleep if nocturnal itching is severe; do not treat the primary inflammation."
+                ]
+            },
+            age: {
+                title: "Acute Gastroenteritis",
+                category: "Gastroenterology & Nutrition",
+                history: [
+                    "<b>Output Profile:</b> Assess frequency, volume, and consistency; check for blood/mucus (suggests invasive bacteria).",
+                    "<b>Vomiting:</b> Timing in relation to diarrhea; quantify episodes to determine if oral rehydration (Plan B) is feasible.",
+                    "<b>Intake:</b> Type of fluids given at home. Note: Avoid high-sugar drinks which exacerbate osmotic diarrhea.",
+                    "<b>Urination:</b> Last voiding time. No urine for > 8 hours is a high-risk sign of significant dehydration.",
+                    "<b>Systemic:</b> Presence of high fever, seizures (common in Shigella), or significant lethargy."
+                ],
+                pe: [
+                    "<b>Mental Status:</b> WHO Grading: Well/Alert (No), Restless/Irritable (Some), Lethargic/Unconscious (Severe).",
+                    "<b>Hydration Markers:</b> Sunken eyes (Grade 0-3), parched/dry tongue, and absence of tears.",
+                    "<b>Skin Turgor:</b> Skin pinch retracts immediately (Normal), slowly < 2s (Some), or very slowly > 2s (Severe).",
+                    "<b>Hemodynamics:</b> Check for tachycardia, cold extremities, and capillary refill time > 2s (early shock).",
+                    "<b>Fontanel:</b> Sunken anterior fontanel in infants is a reliable indicator of volume loss."
+                ],
+                patho: [
+                    "<b>Osmotic Mechanism:</b> Virus (Rotavirus) invades mature enterocytes → malabsorption of sugars → water pulled into lumen.",
+                    "<b>Secretory Mechanism:</b> Bacterial toxins (Vibrio cholerae) activate cAMP → active Cl- secretion followed by water.",
+                    "<b>Inflammatory:</b> Direct invasion of colonic mucosa (Shigella/Amoeba) → cell death, bleeding, and mucus production.",
+                    "<b>Metabolic Shift:</b> Significant loss of Bicarbonate leads to Metabolic Acidosis (Kussmaul breathing).",
+                    "<b>Electrolytes:</b> Potassium depletion occurs via direct fecal loss, leading to muscle weakness or ileus."
+                ],
+                mgmt: [
+                    "<b>Plan A (No Dehydration):</b> Extra home fluids (ORS), continue feeding, 10-20mg Zinc for 14 days, return triggers.",
+                    "<b>Plan B (Some Dehydration):</b> 75 mL/kg ORS over 4 hours. Give small frequent sips (5mL every 1-2 mins).",
+                    "<b>Plan C (Severe/Shock):</b> 100 mL/kg IV Fluids (NSS or LR). Infant: 30mL in 1h, 70mL in 5h. Child: 30mL in 30m, 70mL in 2.5h.",
+                    "<b>Zinc Supplementation:</b> 10mg (< 6mo) or 20mg (> 6mo) daily to reduce duration and prevent future episodes.",
+                    "<b>Monitoring:</b> Reassess hydration status every 1-2 hours in Plan B; every 15-30 mins in Plan C."
+                ]
+            },
+            constipation: {
+                title: "Functional Constipation",
+                category: "Gastroenterology",
+                history: [
+                    "<b>Rome IV Criteria:</b> < 2 stools/week, at least 1 episode of incontinence/week, history of painful/hard stools.",
+                    "<b>Withholding:</b> 'Retentive posturing' - child stiffens, crosses legs, or hides during the urge to defecate.",
+                    "<b>Soiling:</b> Encopresis (liquid stool leaking around a fecaloma) often misdiagnosed by parents as diarrhea.",
+                    "<b>Critical Transitions:</b> Introduction of solids, toilet training, or starting school/daycare.",
+                    "<b>Red Flags:</b> Delayed meconium > 48h, ribbon stools (Hirschsprung), failure to thrive, or neuro deficits."
+                ],
+                pe: [
+                    "<b>Abdominal:</b> Palpable fecal masses, typically felt as hard, mobile 'sausages' in the left lower quadrant.",
+                    "<b>Perianal:</b> Check for anal fissures, hemorrhoids, skin tags, or an anteriorly displaced anus.",
+                    "<b>Digital Rectal Exam:</b> Necessary to assess for a dilated rectal vault filled with hard stool vs an empty vault (Hirschsprung).",
+                    "<b>Lumbosacral:</b> Inspect for dimples, hairy tufts, or gluteal cleft deviation (Spina Bifida Occulta).",
+                    "<b>Lower Extremities:</b> Check gait, muscle tone, and deep tendon reflexes to rule out neurogenic causes."
+                ],
+                patho: [
+                    "<b>Retention Cycle:</b> Painful defecation leads to fear → voluntary contraction of external sphincter → withholding.",
+                    "<b>Rectal Expansion:</b> Chronic fecal retention causes rectal distension, blunting the stretch-receptor sensitivity.",
+                    "<b>Desensitization:</b> Over time, the child no longer feels the 'urge' to go, leading to massive fecalomas.",
+                    "<b>Water Reabsorption:</b> The longer stool stays in the colon, the more water is absorbed, making it harder and larger."
+                ],
+                mgmt: [
+                    "<b>Disimpaction Phase:</b> High-dose Polyethylene Glycol (PEG 3350) at 1.0-1.5 g/kg/day for 3 to 6 consecutive days.",
+                    "<b>Maintenance Phase:</b> PEG 3350 at 0.4-0.8 g/kg/day. Goal: 1-2 soft, painless stools per day.",
+                    "<b>Behavioral Mod:</b> Scheduled toilet sitting for 5-10m after meals to leverage the Gastrocolic Reflex.",
+                    "<b>Dietary Adjustments:</b> Increase fiber (Age + 5 grams) and ensure adequate water intake; limit whole cow's milk.",
+                    "<b>Long-term Strategy:</b> Continue maintenance meds for at least 2 months; do not stop as soon as symptoms improve."
+                ]
+            },
+            shortstature: {
+                title: "Short Stature",
+                category: "Endocrinology",
+                history: [
+                    "<b>Birth History:</b> Note Birth Weight/Length and Gestational Age (SGA/IUGR status).",
+                    "<b>Growth Velocity:</b> The most critical factor. Normal velocity is 5-7 cm/year in mid-childhood.",
+                    "<b>Mid-Parental Height:</b> (Father's Height + Mother's Height ± 13cm) / 2. This sets the genetic target.",
+                    "<b>Systemic Symptoms:</b> Check for chronic diarrhea (Celiac), polyuria (DI), or chronic cough (CF).",
+                    "<b>Pubertal Timing:</b> Ask if parents were 'late bloomers' (suggests Constitutional Delay)."
+                ],
+                pe: [
+                    "<b>Proportionality:</b> Measure Upper-to-Lower Segment (U/L) ratio. High ratio suggests skeletal dysplasia or Rickets.",
+                    "<b>Arm Span:</b> Should be roughly equal to height (± 5cm). Increased span-to-height ratio seen in Marfan.",
+                    "<b>Dysmorphic Features:</b> Webbed neck/low hairline (Turner), high arched palate, or mid-face hypoplasia.",
+                    "<b>Tanner Staging:</b> Critical to determine if the growth velocity matches the pubertal stage.",
+                    "<b>Weight-to-Height:</b> Low W/H suggests nutritional/GI cause; High W/H suggests endocrine cause (e.g., Hypothyroidism)."
+                ],
+                patho: [
+                    "<b>Constitutional Delay:</b> 'Late bloomer' - delayed bone age and puberty, but normal final adult height.",
+                    "<b>Familial Short Stature:</b> Child is small because parents are small; bone age matches chronological age.",
+                    "<b>GH Deficiency:</b> Lack of Growth Hormone/IGF-1 leads to 'cherubic' facies and severe growth failure.",
+                    "<b>SHOX Gene:</b> Haploinsufficiency of this gene leads to the short stature seen in Turner Syndrome.",
+                    "<b>Chronic Stress:</b> Psychosocial dwarfism results from emotional deprivation affecting the GH axis."
+                ],
+                mgmt: [
+                    "<b>Bone Age (BA):</b> X-ray of left hand/wrist. If BA < Chronological Age, there is 'room to grow'.",
+                    "<b>Screening Labs:</b> CBC, ESR (for IBD), TSH/Free T4, IGF-1, and Tissue Transglutaminase (for Celiac).",
+                    "<b>Karyotype:</b> Mandatory for any girl with unexplained short stature to rule out Turner Syndrome (45,X).",
+                    "<b>Growth Hormone:</b> Indicated for GHD, Turner, CKD, Prader-Willi, and SGA with no catch-up.",
+                    "<b>Monitoring:</b> Plot on appropriate growth charts (WHO for < 2y; CDC for > 2y) every 4-6 months."
+                ]
+            },
+            biliary: {
+                title: "Biliary Atresia",
+                category: "Gastroenterology & Hepatology",
+                history: [
+                    "<b>Persistent Jaundice:</b> Jaundice that does not resolve by 2 weeks of life (the physiologic window).",
+                    "<b>Acholic Stools:</b> Pale, white, or clay-colored stools; indicates lack of bile pigment in the gut.",
+                    "<b>Dark Urine:</b> Choluric urine (tea-colored) that stains the diaper; indicates conjugated hyperbilirubinemia.",
+                    "<b>False Health:</b> Initially, infants often appear well-nourished and gain weight normally.",
+                    "<b>Bleeding Diathesis:</b> Easy bruising or bleeding due to Vitamin K deficiency (fat-soluble vitamin malabsorption)."
+                ],
+                pe: [
+                    "<b>Hepatomegaly:</b> The liver is typically large and remarkably firm or hard on palpation.",
+                    "<b>Splenomegaly:</b> Indicates the development of Portal Hypertension and advancing cirrhosis.",
+                    "<b>Deep Icterus:</b> Sclerae and skin show a deep yellow or greenish-yellow hue.",
+                    "<b>Nutrition:</b> Progressive muscle wasting of the limbs contrasted with a protuberant, distended abdomen.",
+                    "<b>Stool Card:</b> Clinical comparison of the infant's stool against a color chart for acholic confirmation."
+                ],
+                patho: [
+                    "<b>Anatomic Defect:</b> Progressive inflammatory fibro-obliteration of the extrahepatic biliary tree.",
+                    "<b>Biliary Stasis:</b> Accumulation of bile acids within hepatocytes leads to direct cellular injury.",
+                    "<b>Rapid Fibrosis:</b> Biliary cirrhosis can develop within weeks if the obstruction is not bypassed.",
+                    "<b>Fat Malabsorption:</b> Lack of intraluminal bile salts prevents micelle formation and ADEK vitamin absorption.",
+                    "<b>BASM:</b> Biliary Atresia Splenic Malformation syndrome (situs inversus, polysplenia) in 10% of cases."
+                ],
+                mgmt: [
+                    "<b>Lab Screening:</b> Fractionated Bilirubin. *Direct Bilirubin > 1.0 mg/dL is always pathologic*.",
+                    "<b>Imaging:</b> Abdominal USG for the 'Triangular Cord Sign' at the porta hepatis; HIDA scan with no excretion.",
+                    "<b>Kasai Procedure:</b> Hepatoportoenterostomy. *Success rate is highest if performed before 60 days of life*.",
+                    "<b>Medical Support:</b> MCT-rich formulas (e.g., Pregestimil), double-dose ADEK vitamins, and Ursodeoxycholic acid.",
+                    "<b>Definitive Tx:</b> Liver Transplantation is the final option if Kasai fails or cirrhosis is advanced."
+                ]
+            },
+            dengue: {
+                title: "Dengue Fever",
+                category: "Infectious Diseases",
+                history: [
+                    "<b>Febrile Phase:</b> 2-7 days of high-grade fever, severe headache, and 'bone-breaking' joint pain.",
+                    "<b>Retro-orbital Pain:</b> Characteristic pain felt behind the eyes, exacerbated by eye movement.",
+                    "<b>Warning Signs:</b> Severe abdominal pain, persistent vomiting (> 3/day), mucosal bleed, lethargy.",
+                    "<b>Critical Phase:</b> The period of defervescence (fever drop) between days 3 and 7. *This is when plasma leak occurs*.",
+                    "<b>Exposure:</b> Travel or residence in endemic areas; presence of Aedes aegypti mosquitoes (day biters)."
+                ],
+                pe: [
+                    "<b>Tourniquet Test:</b> Inflate BP cuff to mid-pressure for 5 mins; > 20 petechiae/sq. inch is positive.",
+                    "<b>Rash:</b> Early flushing; late 'Islands of White in a Sea of Red' (Herman's rash).",
+                    "<b>Effusions:</b> Check for decreased breath sounds at the right base (Pleural effusion) and abdominal distension (Ascites).",
+                    "<b>Perfusion:</b> Monitor pulse pressure (< 20 mmHg = narrow), capillary refill time, and skin temperature.",
+                    "<b>Hepatomegaly:</b> Tender liver enlargement > 2 cm below the costal margin."
+                ],
+                patho: [
+                    "<b>Capillary Leak:</b> Sudden increase in vascular permeability allows plasma to leak into the third space.",
+                    "<b>Immune Enhancement:</b> ADE (Antibody-Dependent Enhancement) makes secondary infections more severe.",
+                    "<b>Hematology:</b> Viral suppression of bone marrow and peripheral destruction leads to Leukopenia and Thrombocytopenia.",
+                    "<b>Hemoconcentration:</b> Rising Hematocrit (> 20% from baseline) is the primary sign of significant plasma leakage.",
+                    "<b>NS1 Antigen:</b> Viral glycoprotein detectable in blood during the early febrile phase (Days 1-5)."
+                ],
+                mgmt: [
+                    "<b>Fluid Management:</b> Isotonic crystalloids (NSS or LR). Use the 'just enough' approach: 5-7 mL/kg/h initially.",
+                    "<b>Monitoring:</b> Check Vital Signs, Urine Output (> 0.5 mL/kg/h), and Hct/Platelet counts every 4-6 hours.",
+                    "<b>Analgesia:</b> Use ONLY Paracetamol (10-15 mg/kg). *Strictly avoid NSAIDs/Aspirin due to bleeding/Reye risk*.",
+                    "<b>Criteria for IV:</b> Inability to tolerate oral fluids, rising Hct, or presence of any Warning Sign.",
+                    "<b>Discharge:</b> Fever-free for 48h (without antipyretics), rising platelets, and returning appetite."
+                ]
+            },
+            ptb: {
+                title: "Pulmonary Tuberculosis",
+                category: "Pulmonology",
+                history: [
+                    "<b>The Rule of 2:</b> Unexplained cough for > 2 weeks AND fever for > 2 weeks.",
+                    "<b>Failure to Thrive:</b> Weight loss or failure to gain weight over the last 3 months despite adequate feeding.",
+                    "<b>Contact History:</b> Crucial! Identify a close contact (usually an adult) with smear-positive or active TB.",
+                    "<b>Constitutional:</b> Easy fatigability, reduced playfulness, and evening rise in temperature.",
+                    "<b>Night Sweats:</b> Though classic, these are less common in young children than in adults."
+                ],
+                pe: [
+                    "<b>Chest Exam:</b> Often surprisingly normal; may have localized wheezing due to lymph node compression of airways.",
+                    "<b>Lymphadenopathy:</b> Search for firm, matted, non-tender cervical or axillary lymph nodes.",
+                    "<b>Skin Signs:</b> Erythema Nodosum (painful, reddish nodules on the shins) suggests a DTH reaction to TB.",
+                    "<b>Phlyctenular Conjunctivitis:</b> Small white nodules on the limbus of the eye; a hypersensitivity sign.",
+                    "<b>Abdominal:</b> Check for 'doughy' abdomen (TB peritonitis) or hepatosplenomegaly."
+                ],
+                patho: [
+                    "<b>Transmission:</b> Inhalation of Mycobacterium tuberculosis via fine droplet nuclei (1-5 microns).",
+                    "<b>Primary Complex:</b> The Ghon focus (initial lung lesion) + Lymphangitis + Hilar Lymphadenopathy.",
+                    "<b>Granuloma:</b> Type IV Hypersensitivity reaction walls off bacilli with macrophages and T-cells.",
+                    "<b>Caseation:</b> Central 'cheesy' necrosis within the granuloma; can liquefy and spread.",
+                    "<b>Dissemination:</b> Hematogenous spread can lead to Miliary TB (millet-seed pattern) or TB Meningitis."
+                ],
+                mgmt: [
+                    "<b>Diagnosis:</b> Gastric Aspirate (for GeneXpert/Culture) if child cannot produce sputum; TST (Mantoux).",
+                    "<b>TST Thresholds:</b> > 5mm (Contact/HIV), > 10mm (High risk/Endemic), > 15mm (No risk).",
+                    "<b>Standard Regimen:</b> Intensive Phase (2 months HRZ: Isoniazid, Rifampin, Pyrazinamide).",
+                    "<b>Maintenance:</b> Continuation Phase (4 months HR: Isoniazid, Rifampin).",
+                    "<b>DOTS Strategy:</b> Direct Observed Therapy Short-course is vital to ensure adherence and prevent resistance."
+                ]
+            },
+            febrile: {
+                title: "Febrile Seizures",
+                category: "Neurology",
+                history: [
+                    "<b>Age Window:</b> Typically occurs between 6 months and 5 years of age (Peak at 18 months).",
+                    "<b>Fever Threshold:</b> Usually occurs with a temperature > 38.0 C; often during the rapid rise of fever.",
+                    "<b>Simple FS:</b> Generalized tonic-clonic, < 15 mins duration, and only 1 episode in a 24-hour period.",
+                    "<b>Complex FS:</b> Focal onset, > 15 mins duration, OR recur multiple times within 24 hours.",
+                    "<b>Post-ictal:</b> Rapid return to baseline mental status (usually < 30-60 mins)."
+                ],
+                pe: [
+                    "<b>Meningeal Signs:</b> Check for Nuchal Rigidity, Kernig Sign, and Brudzinski Sign to rule out Meningitis.",
+                    "<b>Anterior Fontanel:</b> Ensure it is flat; a bulging fontanel is a red flag for increased intracranial pressure.",
+                    "<b>Mental Status:</b> Child must be alert and oriented once the post-ictal phase resolves.",
+                    "<b>Source of Fever:</b> Thorough search for infection (Otitis Media, Pharyngitis, Pneumonia, UTI).",
+                    "<b>Neuro Exam:</b> Should be completely normal with no focal deficits (e.g., Todd's Paralysis)."
+                ],
+                patho: [
+                    "<b>Threshold:</b> The developing brain has a lower seizure threshold sensitive to rapid temperature fluctuations.",
+                    "<b>Cytokines:</b> Fever-induced pro-inflammatory cytokines (IL-1 Beta) increase neuronal excitability.",
+                    "<b>Genetic Link:</b> Mutations in SCN1A and other sodium channel genes; strong family history in 25%.",
+                    "<b>Hypocapnia:</b> Fever-induced hyperventilation leads to respiratory alkalosis, further lowering the seizure threshold.",
+                    "<b>GABA:</b> Immature inhibitory (GABAergic) systems in young children may fail to quench the rapid firing."
+                ],
+                mgmt: [
+                    "<b>Acute Care:</b> If actively seizing > 5 mins: Diazepam (0.3 mg/kg IV or 0.5 mg/kg Rectal).",
+                    "<b>Lumbar Puncture:</b> Strongly consider if < 6 months, signs of CNS infection, or pre-treated with antibiotics.",
+                    "<b>Antipyretics:</b> Paracetamol/Ibuprofen for comfort. *Note: They do NOT prevent the recurrence of the seizure*.",
+                    "<b>Prophylaxis:</b> Not recommended for simple FS. Daily AEDs (Phenobarbital) carry more risk than benefit.",
+                    "<b>Parental Reassurance:</b> Explain that simple febrile seizures do not affect intelligence or cause brain damage."
+                ]
+            },
+            hmd: {
+                title: "Hyaline Membrane Disease",
+                category: "Neonatology",
+                history: [
+                    "<b>Prematurity:</b> The primary risk factor; incidence increases as gestational age decreases.",
+                    "<b>Maternal Diabetes:</b> High fetal insulin levels inhibit the enzymes needed for surfactant production.",
+                    "<b>Delivery Mode:</b> Cesarean delivery without labor (lacks the 'stress' catecholamines that release surfactant).",
+                    "<b>Onset:</b> Respiratory distress begins almost immediately at birth or within the first 4-6 hours.",
+                    "<b>Antenatal Steroids:</b> History of maternal Betamethasone/Dexamethasone? (Reduces RDS risk if given < 34w)."
+                ],
+                pe: [
+                    "<b>Silverman-Anderson Score:</b> Assess for Nasal Flaring, Grunting, and Retractions (Sternal, Intercostal).",
+                    "<b>Expiratory Grunting:</b> Exhaling against a partially closed glottis to maintain PEEP and prevent alveolar collapse.",
+                    "<b>Chest Wall:</b> 'Bell-shaped' chest appearance due to poor lung expansion and atelectasis.",
+                    "<b>Auscultation:</b> Poor air entry bilaterally; fine end-expiratory crackles may be heard.",
+                    "<b>Cyanosis:</b> Central cyanosis in room air that improves with supplemental oxygen."
+                ],
+                patho: [
+                    "<b>Surfactant Deficiency:</b> Lack of DPPC (dipalmitoylphosphatidylcholine) produced by Type II pneumocytes.",
+                    "<b>Surface Tension:</b> High alveolar surface tension leads to collapse (atelectasis) at the end of expiration.",
+                    "<b>V/Q Mismatch:</b> Massive intrapulmonary right-to-left shunting causes refractory hypoxemia.",
+                    "<b>Hyaline Membranes:</b> Fibrinous exudate and necrotic cell debris line the alveoli, further blocking gas exchange.",
+                    "<b>Compliance:</b> Reduced lung compliance ('Stiff Lungs') drastically increases the work of breathing."
+                ],
+                mgmt: [
+                    "<b>Exogenous Surfactant:</b> Beractant or Poractant given via Endotracheal Tube (InSurE or LISA techniques).",
+                    "<b>Respiratory Support:</b> Early Nasal CPAP (5-8 cmH2O) is the standard to stabilize alveoli and avoid intubation.",
+                    "<b>Oxygen Therapy:</b> Target SpO2 90-95%. Avoid hyperoxia which increases risk of ROP and BPD.",
+                    "<b>Thermoregulation:</b> Maintain a Neutral Thermal Environment (Incubator) to minimize metabolic oxygen demand.",
+                    "<b>Supportive:</b> Minimal handling, empirical antibiotics (RDS mimics GBS sepsis), and caffeine for apnea of prematurity."
+                ]
+            },
+            newborn: {
+                title: "Normal Newborn",
+                category: "Neonatology",
+                history: [
+                    "<b>APGAR Scoring:</b> Taken at 1 and 5 minutes (Appearance, Pulse, Grimace, Activity, Respiration).",
+                    "<b>Maternal Screen:</b> Blood Type (Rh), HBsAg, RPR/VDRL, HIV, and GBS status.",
+                    "<b>Vital Ranges:</b> Heart Rate (120-160 bpm), Respiration (40-60 bpm), Temp (36.5-37.5 C).",
+                    "<b>Transitioning:</b> First stool (Meconium) passed within 48h; first voiding within 24h.",
+                    "<b>Feeding:</b> Successful initiation of exclusive breastfeeding within the first hour of life."
+                ],
+                pe: [
+                    "<b>Skin:</b> Note Vernix Caseosa, Lanugo, Milia, Mongolian spots, or Erythema Toxicum Neonatorum.",
+                    "<b>Head:</b> Caput Succedaneum (edema, crosses sutures) vs. Cephalohematoma (blood, limited by sutures).",
+                    "<b>Reflexes:</b> Moro (startle), Sucking, Rooting, Palmar grasp, and Babinski (upward is normal).",
+                    "<b>Cord:</b> Check for 3 vessels (2 arteries, 1 vein). Inspect for omphalitis or hernia.",
+                    "<b>Hips:</b> Barlow and Ortolani maneuvers to rule out Developmental Dysplasia of the Hip (DDH)."
+                ],
+                patho: [
+                    "<b>Fetal Shunts:</b> Functional closure of the Ductus Arteriosus, Foramen Ovale, and Ductus Venosus.",
+                    "<b>Lung Fluid:</b> Clearance of alveolar fluid via the 'vaginal squeeze' and hormonal activation of ENaC pumps.",
+                    "<b>Immunity:</b> Passively acquired IgG from mother; however, gut is sterile (lack of Vitamin K production).",
+                    "<b>Jaundice:</b> Physiologic jaundice (Day 3-5) due to high RBC turnover and immature liver enzymes.",
+                    "<b>Thermostasis:</b> Reliance on 'Brown Fat' metabolism (non-shivering thermogenesis) to maintain heat."
+                ],
+                mgmt: [
+                    "<b>EENC (Unang Yakap):</b> Immediate drying, skin-to-skin contact, delayed cord clamping (1-3 mins).",
+                    "<b>Routine Meds:</b> Vitamin K (1 mg IM), Erythromycin eye ointment, and Hepatitis B vaccine.",
+                    "<b>Screening:</b> Newborn Metabolic Screening (> 24h), Hearing Screen, and CCHD (Pulse Oximetry).",
+                    "<b>Cord Care:</b> Keep dry and clean (Dry Cord Care). Avoid binders (Bigkis) or irritating substances.",
+                    "<b>Discharge Prep:</b> Counsel on 'Back to Sleep' (SIDS prevention), umbilical care, and signs of neonatal illness."
+                ]
+            }
+        };
+
+        function renderTopics() {
+            const container = document.getElementById('topic-container');
+            container.innerHTML = '';
+            for (let key in topics) {
+                const t = topics[key];
+                const html = `
+                    <div id="${key}" class="topic-content group">
+                        <div class="bg-white rounded-[2rem] border border-slate-200 overflow-hidden shadow-sm transition-all hover:shadow-md">
+                            <!-- Topic Header -->
+                            <div class="bg-slate-50 px-8 py-6 border-b border-slate-200">
+                                <span class="text-blue-600 font-bold text-[10px] uppercase tracking-[0.2em] mb-1 block">${t.category}</span>
+                                <h2 class="text-3xl font-black text-slate-800 tracking-tight">${t.title}</h2>
+                            </div>
+
+                            <!-- Dashboard Grid -->
+                            <div class="p-8 grid md:grid-cols-2 gap-8">
+                                
+                                <!-- History Card -->
+                                <div class="relative">
+                                    <div class="card-header text-blue-600">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                        History & Symptoms
+                                    </div>
+                                    <div class="bg-blue-50/50 rounded-2xl p-5 border border-blue-100 quiz-section h-full" data-type="history">
+                                        <ul class="space-y-3">
+                                            ${t.history.map(item => `
+                                                <li class="text-sm text-slate-700 leading-relaxed flex gap-3">
+                                                    <span class="text-blue-400 font-bold">•</span>
+                                                    <span>${item}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- PE Card -->
+                                <div class="relative">
+                                    <div class="card-header text-emerald-600">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                        Physical Examination
+                                    </div>
+                                    <div class="bg-emerald-50/50 rounded-2xl p-5 border border-emerald-100 quiz-section h-full" data-type="pe">
+                                        <ul class="space-y-3">
+                                            ${t.pe.map(item => `
+                                                <li class="text-sm text-slate-700 leading-relaxed flex gap-3">
+                                                    <span class="text-emerald-400 font-bold">•</span>
+                                                    <span>${item}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Patho Card -->
+                                <div class="relative">
+                                    <div class="card-header text-purple-600">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.628.285a2 2 0 01-1.963 0l-.628-.285a6 6 0 00-3.86-.517l-2.387.477a2 2 0 00-1.022.547l-.372.372a2 2 0 00-.547 1.022l-.477 2.387a6 6 0 00.517 3.86l.285.628a2 2 0 001.963 0l.285-.628a6 6 0 00.517-3.86l-.477-2.387a2 2 0 00-.547-1.022l-.372-.372z"></path></svg>
+                                        Pathophysiology
+                                    </div>
+                                    <div class="bg-purple-50/50 rounded-2xl p-5 border border-purple-100 quiz-section h-full" data-type="patho">
+                                        <ul class="space-y-3">
+                                            ${t.patho.map(item => `
+                                                <li class="text-sm text-slate-700 leading-relaxed flex gap-3">
+                                                    <span class="text-purple-400 font-bold">•</span>
+                                                    <span>${item}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <!-- Management Card -->
+                                <div class="relative">
+                                    <div class="card-header text-amber-600">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                                        Management & Meds
+                                    </div>
+                                    <div class="bg-amber-50/50 rounded-2xl p-5 border border-amber-100 quiz-section h-full" data-type="mgmt">
+                                        <ul class="space-y-3">
+                                            ${t.mgmt.map(item => `
+                                                <li class="text-sm text-slate-700 leading-relaxed flex gap-3">
+                                                    <span class="text-amber-400 font-bold">•</span>
+                                                    <span>${item}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>`;
+                container.innerHTML += html;
+            }
+        }
+
+        let quizMode = false;
+
+        function showTopic(id) {
+            document.getElementById('welcome').style.display = 'none';
+            document.querySelectorAll('.topic-content').forEach(c => c.classList.remove('active'));
+            const activeTopic = document.getElementById(id);
+            activeTopic.classList.add('active');
+
+            // Apply specific pill active state
+            document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('nav-active'));
+            event.currentTarget.classList.add('nav-active');
+
+            if (quizMode) {
+                applyRandomBlur(activeTopic);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleQuizMode() {
+            quizMode = !quizMode;
+            const btn = document.getElementById('quizBtn');
+            const icon = document.getElementById('quizIcon');
+            
+            if (quizMode) {
+                btn.innerHTML = "🧠 QUIZ: ON";
+                btn.classList.replace('bg-blue-600', 'bg-rose-600');
+                btn.classList.replace('hover:bg-blue-500', 'hover:bg-rose-500');
+            } else {
+                btn.innerHTML = "🧠 QUIZ: OFF";
+                btn.classList.replace('bg-rose-600', 'bg-blue-600');
+                btn.classList.replace('hover:bg-rose-500', 'hover:bg-blue-500');
+            }
+
+            const active = document.querySelector('.topic-content.active');
+            if (active) {
+                if (quizMode) applyRandomBlur(active);
+                else removeBlurs(active);
+            }
+        }
+
+        function applyRandomBlur(topicEl) {
+            removeBlurs(topicEl);
+            const sections = topicEl.querySelectorAll('.quiz-section');
+            const randomIndex = Math.floor(Math.random() * sections.length);
+            sections[randomIndex].classList.add('quiz-blurred');
+        }
+
+        function removeBlurs(topicEl) {
+            topicEl.querySelectorAll('.quiz-section').forEach(s => s.classList.remove('quiz-blurred'));
+        }
+
+        // Initialize
+        renderTopics();
+    </script>
+</body>
+</html>
